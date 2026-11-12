@@ -10,5 +10,7 @@ public record CategoryDto(Long id,
                           @Schema(
                                   description = "Category name"
                           )
-                          String name){}
+                          String name)
+
+{}
 

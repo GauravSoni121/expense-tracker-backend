@@ -1,3 +1,4 @@
+
 package com.example.expense_tracker_app.entity;
 
 import jakarta.persistence.*;
@@ -10,22 +11,24 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="expenses")
+@Table(name = "expenses")
 public class Expense {
 
     @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
     private BigDecimal amount;
 
+    private String description;
+
     @Column(nullable = false)
     private LocalDate expenseDate;
 
-    @ManyToOne // many expenses belong to one category
-    @JoinColumn(name="category_id")//create foreign key column in expenses table
+    @ManyToOne
+    @JoinColumn(name = "category_id", nullable = false)
     private Category category;
-
-
 }
+
+

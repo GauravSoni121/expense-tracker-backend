@@ -15,7 +15,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 			version = "v1.0",
 			contact = @Contact(
 					name = "Gaurav Soni",
-					email = "javaguides.net@gamil.com",
+					email = "gs9383370@gamil.com",
 					url = "https://www.javaguides.net"
 			),
 			license=@License(
@@ -29,7 +29,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 		)
 )
 @SpringBootApplication
-public class ExpenseTrackerAppApplication {
+public class
+ExpenseTrackerAppApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(ExpenseTrackerAppApplication.class, args);
@@ -37,7 +38,7 @@ public class ExpenseTrackerAppApplication {
 
 }
 
-//swagger thing i have done in this project
+//swagger thing I have done in this project
 
 //1. Adding springdoc-openapi maven dependency
 //2. Defining General API Information(Using Annotations)

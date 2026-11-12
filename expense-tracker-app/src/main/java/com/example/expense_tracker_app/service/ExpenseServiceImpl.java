@@ -23,7 +23,25 @@ public class ExpenseServiceImpl implements ExpenseService{
 
     @Override
     public ExpenseDto createExpense(ExpenseDto expenseDto) {
-        return ExpenseMapper.mapToExpenseDto(repo.save(ExpenseMapper.mapToExpense(expenseDto)));
+
+        // Fetch actual category from database
+        Category category = categoryRepository
+                .findById(expenseDto.categoryDto().id())
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Category not found")
+                );
+
+        // Convert DTO to Entity
+        Expense expense = ExpenseMapper.mapToExpense(expenseDto);
+
+        // Set actual category
+        expense.setCategory(category);
+
+        // Save expense
+        Expense savedExpense = repo.save(expense);
+
+        // Convert Entity to DTO
+        return ExpenseMapper.mapToExpenseDto(savedExpense);
     }
 
     @Override
