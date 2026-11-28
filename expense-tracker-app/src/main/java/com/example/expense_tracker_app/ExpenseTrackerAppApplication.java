@@ -15,17 +15,12 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 			version = "v1.0",
 			contact = @Contact(
 					name = "Gaurav Soni",
-					email = "gs9383370@gamil.com",
-					url = "https://www.javaguides.net"
+					email = "gs9383370@gamil.com"
 			),
 			license=@License(
 					name="Apache 2.0",
 					url = "https://www.javaguides.net/license"
 			)
-		),
-		externalDocs = @ExternalDocumentation(
-				description = "Expense tracker RestAPI Documentation for Developers",
-				url= "https://www.javaguides.net/external.doc.html"
 		)
 )
 @SpringBootApplication
