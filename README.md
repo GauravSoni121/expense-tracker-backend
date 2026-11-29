@@ -1,7 +1,7 @@
 # Expense Tracker Backend
 
 ## Tech Stack
-- Java 21
+- Java 17
 - Spring Boot
 - Spring Data JPA
 - MySQL
