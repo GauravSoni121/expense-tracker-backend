@@ -15,10 +15,7 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/api/**")
-                        .allowedOrigins(
-                                "http://localhost:5173",
-                                "https://expense-tracker-backend-iota-fawn.vercel.app"
-                        )
+                        .allowedOrigins("http://localhost:5173")
                         .allowedMethods(
                                 "GET", "POST", "PUT", "DELETE", "OPTIONS"
                         )
@@ -27,4 +24,3 @@ public class CorsConfig {
         };
     }
 }
-
