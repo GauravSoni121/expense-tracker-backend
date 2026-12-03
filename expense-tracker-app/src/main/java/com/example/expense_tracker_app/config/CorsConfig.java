@@ -17,7 +17,8 @@ public class CorsConfig {
                 registry.addMapping("/api/**")
                         .allowedOrigins(
                                 "http://localhost:5173",
-                                "https://expense-tracker-backend-iota-fawn.vercel.app"
+                                "https://expense-tracker-backend-iota-fawn.vercel.app",
+                                "https://expense-tracker-backend-8-cum4.onrender.com"
                         )
                         .allowedMethods(
                                 "GET", "POST", "PUT", "DELETE", "OPTIONS"
