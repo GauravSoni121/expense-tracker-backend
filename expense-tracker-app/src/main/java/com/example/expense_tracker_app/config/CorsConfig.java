@@ -1,4 +1,3 @@
-
 package com.example.expense_tracker_app.config;
 
 import org.springframework.context.annotation.Bean;
