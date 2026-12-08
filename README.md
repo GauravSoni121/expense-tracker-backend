@@ -1,13 +1,14 @@
 # Expense Tracker Backend
 
 ## Tech Stack
-- Java 17
+- Java 21
 - Spring Boot
 - Spring Data JPA
 - MySQL
 - Swagger (OpenAPI)
 - Maven
 - Docker
+- React UI
 
 ## Features
 - CRUD APIs
