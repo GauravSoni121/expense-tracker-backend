@@ -36,7 +36,8 @@ public class CategoryController {
     )
     @PostMapping()
     public ResponseEntity<CategoryDto> createCategory(@RequestBody CategoryDto categoryDto){
-        CategoryDto savedCategory=service.createCategory(categoryDto);
+        CategoryDto savedCategory=service.
+                createCategory(categoryDto);
         return new ResponseEntity<>(savedCategory, HttpStatus.CREATED);
     }
 

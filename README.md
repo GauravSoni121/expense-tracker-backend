@@ -9,6 +9,10 @@
 - Maven
 - Docker
 - React UI
+<<<<<<< HEAD
+=======
+- 
+>>>>>>> 95e5d70 ( Add updated File)
 
 ## Features
 - CRUD APIs
@@ -32,7 +36,7 @@ http://localhost:8080/swagger-ui/index.html
 
 ## How to Run
 
-git clone https://github.com/yourusername/expense-tracker-backend
+git clone https://github.com/GauravSoni121/expense-tracker-backend
 
 Run MySQL
 

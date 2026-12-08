@@ -65,6 +65,9 @@ public class ExpenseServiceImpl implements ExpenseService{
         // updated expenseDate
         user.setExpenseDate(expenseDto.expenseDate());
 
+        // updated description
+        user.setDescription(expenseDto.description());
+
           // updated category
         if(expenseDto.categoryDto() != null) {
 

@@ -1,9 +1,8 @@
-
 import { useEffect, useMemo, useState } from "react";
 import {
   LayoutDashboard, Receipt, Tags, ChartNoAxesCombined,
   Wallet, Plus, Search, Pencil, Trash2, X, Menu,
-  ArrowUpRight, ArrowDownRight, IndianRupee, CalendarDays,
+  ArrowUpRight, CalendarDays,
   TrendingUp, RefreshCw
 } from "lucide-react";
 
@@ -22,6 +21,25 @@ import {
 
 const COLORS = ["#10b981", "#6366f1", "#f59e0b", "#ec4899", "#0ea5e9", "#8b5cf6"];
 
+
+const readCache = (key) => {
+  try {
+    const cached = localStorage.getItem(key);
+    return cached ? JSON.parse(cached) : null;
+  } catch {
+    return null;
+  }
+};
+
+const saveCache = (key, data) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch (error) {
+    console.warn("Cache storage unavailable:", error);
+  }
+};
+
+
 const money = (value) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -33,37 +51,56 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 function App() {
   const [page, setPage] = useState("Dashboard");
-  const [expenses, setExpenses] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
+
+const [expenses, setExpenses] = useState(
+    () => readCache("expenseflow_expenses") ?? []
+  );
+
+  const [categories, setCategories] = useState(
+    () => readCache("expenseflow_categories") ?? []
+  );
+
+  const [loading, setLoading] = useState(() =>
+    readCache("expenseflow_expenses") === null ||
+    readCache("expenseflow_categories") === null
+  );
+
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [modal, setModal] = useState(null);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [refresh, setRefresh] = useState(0);
 
-  const loadData = async () => {
-    setLoading(true);
-    setError("");
 
-    try {
-      const [expenseResponse, categoryResponse] = await Promise.all([
-        getExpenses(),
-        getCategories()
-      ]);
+const loadData = async () => {
+  setError("");
 
-      setExpenses(expenseResponse.data || []);
-      setCategories(categoryResponse.data || []);
-    } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        err.message ||
-        "Unable to connect to backend."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    const [expenseResponse, categoryResponse] = await Promise.all([
+      getExpenses(),
+      getCategories()
+    ]);
+
+    const latestExpenses = expenseResponse.data || [];
+    const latestCategories = categoryResponse.data || [];
+
+    setExpenses(latestExpenses);
+    setCategories(latestCategories);
+
+    saveCache("expenseflow_expenses", latestExpenses);
+    saveCache("expenseflow_categories", latestCategories);
+
+  } catch (err) {
+    setError(
+      err.response?.data?.message ||
+      err.message ||
+      "Unable to connect to backend."
+    );
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   useEffect(() => {
     loadData();

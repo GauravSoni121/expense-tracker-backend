@@ -20,7 +20,6 @@ public class CategoryServiceImpl implements CategoryService{
 
     @Override
     public CategoryDto createCategory(CategoryDto categoryDto) {
-
         return CategoryMapper.mapToCategoryDto(repo.save(CategoryMapper.mapToCategory(categoryDto)));
     }
 
